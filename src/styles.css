@@ -1,0 +1,39 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #f5f5dc; /* Beige global default background */
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+  color: #222222;
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+:root {
+  --ion-color-primary: #8fbc8f; /* Verde Claro (DarkSeaGreen) */
+  --ion-color-primary-rgb: 143, 188, 143;
+  --ion-color-primary-contrast: #000000;
+  --ion-color-primary-contrast-rgb: 0, 0, 0;
+
+  --ion-background-color: #f5f5dc; /* Beige */
+  --ion-text-color: #222222;
+}
+
+/* Efecto de Sombra Negra Sólida (Estilo Neo-Brutalista Retro) */
+.custom-shadow-card {
+  border: 3px solid #000000 !important;
+  box-shadow: 6px 6px 0px 0px #000000 !important;
+  border-radius: 12px;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.custom-shadow-button {
+  border: 3px solid #000000 !important;
+  box-shadow: 4px 4px 0px 0px #000000 !important;
+  border-radius: 8px;
+  transition: all 0.1s ease;
+}

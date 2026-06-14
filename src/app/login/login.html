@@ -1,0 +1,75 @@
+<div class="login-wrapper">
+  <div class="login-card custom-shadow-card">
+    
+    <div class="brand-header">
+      <div class="brand-badge">MÓDULO DE PAGO</div>
+      <h1>CONEXIÓN DIGITAL</h1>
+      <p class="brand-subtitle">Panel de Intercambio Monetario</p>
+    </div>
+
+    <!-- Pestañas de modo (Segmentos) -->
+    <div class="segment-tabs">
+      <button 
+        type="button" 
+        class="segment-tab-btn" 
+        [class.active]="isLoginMode" 
+        (click)="segmentChanged('login')">
+        Iniciar Sesión
+      </button>
+      <button 
+        type="button" 
+        class="segment-tab-btn" 
+        [class.active]="!isLoginMode" 
+        (click)="segmentChanged('register')">
+        Registrarse
+      </button>
+    </div>
+
+    <!-- Formulario principal -->
+    <form (ngSubmit)="onSubmit()" class="login-form">
+      <h2 class="card-title">
+        {{ isLoginMode ? 'Ingresar Credenciales' : 'Crear Cuenta' }}
+      </h2>
+
+      <div class="form-field">
+        <label for="username">Usuario / Email</label>
+        <div class="input-container">
+          <span class="input-icon">👤</span>
+          <input 
+            id="username"
+            type="text" 
+            [(ngModel)]="username" 
+            name="username" 
+            placeholder="Introduce tu usuario o email" 
+            required>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="password">Contraseña</label>
+        <div class="input-container">
+          <span class="input-icon">🔑</span>
+          <input 
+            id="password"
+            type="password" 
+            [(ngModel)]="password" 
+            name="password" 
+            placeholder="Introduce tu contraseña" 
+            required>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-button custom-shadow-button">
+        {{ isLoginMode ? 'INGRESAR AL SISTEMA' : 'REGISTRAR MI CUENTA' }}
+      </button>
+    </form>
+  </div>
+
+  <!-- Toast flotante de notificación -->
+  <div class="custom-toast" [class.visible]="toastVisible">
+    <div class="toast-content">
+      <span class="toast-icon">🛎️</span>
+      <span class="toast-text">{{ toastMessage }}</span>
+    </div>
+  </div>
+</div>

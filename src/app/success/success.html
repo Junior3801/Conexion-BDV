@@ -1,0 +1,44 @@
+<div class="success-wrapper">
+  <div class="success-card custom-shadow-card">
+    
+    <!-- Círculo de Checkmark Neo-Brutalist -->
+    <div class="success-checkmark">
+      <span class="checkmark-icon">✓</span>
+    </div>
+
+    <h1>¡OPERACIÓN EXITOSA!</h1>
+    <p class="success-subtitle">Paso 20: Notificación Procesada</p>
+
+    <div class="ticket-divider"></div>
+
+    <!-- Detalles del Recibo de Transacción -->
+    <div class="transaction-details" *ngIf="transaction">
+      <div class="detail-row">
+        <span class="detail-label">ID de Operación</span>
+        <span class="detail-value font-bold">#{{ transaction.id }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Entregado</span>
+        <span class="detail-value font-bold deliver">{{ transaction.amountFrom | number:'1.2-2' }} {{ transaction.from }}</span>
+      </div>
+      <div class="detail-row">
+        <span class="detail-label">Recibido</span>
+        <span class="detail-value font-bold receive">{{ transaction.amountTo | number:'1.2-2' }} {{ transaction.to }}</span>
+      </div>
+      <div class="detail-row text-muted">
+        <span class="detail-label">Fecha y Hora</span>
+        <span class="detail-value">{{ transaction.date | date:'short' }}</span>
+      </div>
+    </div>
+
+    <p class="success-notice">
+      * Los saldos correspondientes han sido actualizados en su billetera.
+    </p>
+
+    <!-- Botón de Volver -->
+    <button (click)="goToDashboard()" class="success-back-btn custom-shadow-button">
+      VOLVER AL PANEL
+    </button>
+
+  </div>
+</div>

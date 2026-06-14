@@ -1,0 +1,106 @@
+<div class="dashboard-wrapper">
+  <!-- Cabecera de la Aplicación -->
+  <header class="app-header">
+    <div class="header-brand">
+      <span class="header-logo">💼</span>
+      <h1>Panel de Operación</h1>
+    </div>
+    <button routerLink="/login" class="logout-btn">Salir</button>
+  </header>
+
+  <main class="dashboard-content">
+    <!-- Sección de Saldos -->
+    <section class="balances-section">
+      <h2 class="section-title">Saldos Disponibles</h2>
+      <div class="balances-grid">
+        <div class="balance-card custom-shadow-card" *ngFor="let item of walletBalances | keyvalue">
+          <div class="balance-badge">{{ item.key }}</div>
+          <div class="balance-amount">{{ item.value | number:'1.2-2' }}</div>
+          <div class="balance-label">Balance Disponible</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección de Intercambio -->
+    <section class="exchange-section">
+      <div class="exchange-card custom-shadow-card">
+        <div class="card-header">
+          <h2>Cotización e Intercambio</h2>
+          <span class="step-badge">Paso 11</span>
+        </div>
+
+        <div class="card-body">
+          <!-- Formulario: Monto a Entregar -->
+          <div class="exchange-group">
+            <label for="amountFrom">Monto a Entregar</label>
+            <div class="exchange-input-wrapper">
+              <input 
+                id="amountFrom"
+                type="number" 
+                [(ngModel)]="amountFrom" 
+                (input)="calculateConversion()" 
+                placeholder="0.00" 
+                min="0">
+              <div class="select-wrapper">
+                <select [(ngModel)]="currencyFrom" (change)="updateRate()">
+                  <option value="USD">USD</option>
+                  <option value="VES">VES</option>
+                  <option value="EUR">EUR</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasa Dinámica -->
+          <div class="rate-indicator">
+            <span class="rate-icon">🔄</span>
+            <span class="rate-text">
+              Tasa Actual: <strong>1 {{ currencyFrom }} = {{ currentRate }} {{ currencyTo }}</strong>
+            </span>
+          </div>
+
+          <!-- Formulario: Monto a Recibir -->
+          <div class="exchange-group">
+            <label for="amountTo">Monto a Recibir</label>
+            <div class="exchange-input-wrapper read-only">
+              <input 
+                id="amountTo"
+                type="number" 
+                [value]="amountTo" 
+                readonly 
+                class="read-only-input">
+              <div class="select-wrapper">
+                <select [(ngModel)]="currencyTo" (change)="updateRate()">
+                  <option value="USD">USD</option>
+                  <option value="VES">VES</option>
+                  <option value="EUR">EUR</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de Operación -->
+          <button (click)="onConfirmExchange()" class="exchange-submit-btn custom-shadow-button">
+            CONFIRMAR INTERCAMBIO
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal / Alerta Customizada Neo-Brutalist -->
+  <div class="modal-overlay" *ngIf="alertVisible" (click)="closeAlert()">
+    <div class="modal-card custom-shadow-card" (click)="$event.stopPropagation()">
+      <div class="modal-header">
+        <span class="modal-alert-icon">⚠️</span>
+        <h3>{{ alertHeader }}</h3>
+      </div>
+      <div class="modal-body">
+        <p>{{ alertMessage }}</p>
+      </div>
+      <div class="modal-footer">
+        <button (click)="closeAlert()" class="modal-close-btn custom-shadow-button">Aceptar</button>
+      </div>
+    </div>
+  </div>
+</div>
