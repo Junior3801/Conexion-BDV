@@ -88,6 +88,41 @@
     </section>
   </main>
 
+  <!-- Modal de Confirmación Final -->
+  <div class="modal-overlay" *ngIf="confirmationVisible" (click)="closeConfirmation()">
+    <div class="modal-card custom-shadow-card" (click)="$event.stopPropagation()">
+      <div class="modal-header confirmation-header">
+        <span class="modal-alert-icon">🧾</span>
+        <h3>Resumen de la transacción</h3>
+      </div>
+      <div class="modal-body" *ngIf="reviewSummary">
+        <div class="summary-list">
+          <div class="summary-row">
+            <span class="summary-label">Entregas</span>
+            <span class="summary-value">{{ reviewSummary.amountFrom | number:'1.2-2' }} {{ reviewSummary.currencyFrom }}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Recibes</span>
+            <span class="summary-value">{{ reviewSummary.amountTo | number:'1.2-2' }} {{ reviewSummary.currencyTo }}</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-label">Comisión estándar</span>
+            <span class="summary-value">{{ reviewSummary.commission | number:'1.2-2' }} {{ reviewSummary.currencyTo }}</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span class="summary-label">Monto neto</span>
+            <span class="summary-value">{{ reviewSummary.netAmountTo | number:'1.2-2' }} {{ reviewSummary.currencyTo }}</span>
+          </div>
+        </div>
+        <p class="confirmation-note">Al confirmar, se procesará la operación con la comisión estándar de la plataforma.</p>
+      </div>
+      <div class="modal-footer">
+        <button (click)="closeConfirmation()" class="modal-cancel-btn custom-shadow-button">Cancelar</button>
+        <button (click)="completeExchange()" class="modal-confirm-btn custom-shadow-button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Modal / Alerta Customizada Neo-Brutalist -->
   <div class="modal-overlay" *ngIf="alertVisible" (click)="closeAlert()">
     <div class="modal-card custom-shadow-card" (click)="$event.stopPropagation()">

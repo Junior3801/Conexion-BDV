@@ -20,11 +20,22 @@ export class DashboardPage implements OnInit {
   amountFrom: number = 0;
   amountTo: number = 0;
   currentRate: number = 0;
+  platformFeeRate: number = 0.02;
 
   // Lógica de diálogos/alertas personalizados
   alertVisible: boolean = false;
   alertHeader: string = '';
   alertMessage: string = '';
+  confirmationVisible: boolean = false;
+  reviewSummary: {
+    currencyFrom: string;
+    currencyTo: string;
+    amountFrom: number;
+    amountTo: number;
+    commission: number;
+    netAmountTo: number;
+    rate: number;
+  } | null = null;
 
   constructor(
     private exchangeService: ExchangeService,
@@ -50,7 +61,7 @@ export class DashboardPage implements OnInit {
     this.amountTo = Number((this.amountFrom * this.currentRate).toFixed(2));
   }
 
-  async onConfirmExchange() {
+  onConfirmExchange() {
     if (this.amountFrom <= 0) {
       this.presentAlert('Operación Inválida', 'Por favor, ingrese un monto a entregar mayor a cero.');
       return;
@@ -61,19 +72,46 @@ export class DashboardPage implements OnInit {
       return;
     }
 
-    // Procesar intercambio simulado en el servicio
+    this.calculateConversion();
+    const commission = Number((this.amountTo * this.platformFeeRate).toFixed(2));
+    const netAmountTo = Number((this.amountTo - commission).toFixed(2));
+
+    this.reviewSummary = {
+      currencyFrom: this.currencyFrom,
+      currencyTo: this.currencyTo,
+      amountFrom: Number(this.amountFrom.toFixed(2)),
+      amountTo: Number(this.amountTo.toFixed(2)),
+      commission,
+      netAmountTo,
+      rate: this.currentRate,
+    };
+    this.confirmationVisible = true;
+  }
+
+  completeExchange() {
+    if (!this.reviewSummary) {
+      return;
+    }
+
     const success = this.exchangeService.executeExchange(
-      this.currencyFrom, 
-      this.currencyTo, 
-      this.amountFrom, 
-      this.amountTo
+      this.reviewSummary.currencyFrom,
+      this.reviewSummary.currencyTo,
+      this.reviewSummary.amountFrom,
+      this.reviewSummary.netAmountTo
     );
+
+    this.confirmationVisible = false;
 
     if (success) {
       this.router.navigate(['/success']);
     } else {
-      this.presentAlert('Fondos Insuficientes', `No tienes suficiente saldo de ${this.currencyFrom} para completar esta operación.`);
+      this.presentAlert('Fondos Insuficientes', `No tienes suficiente saldo de ${this.reviewSummary.currencyFrom} para completar esta operación.`);
     }
+  }
+
+  closeConfirmation() {
+    this.confirmationVisible = false;
+    this.reviewSummary = null;
   }
 
   presentAlert(header: string, message: string) {
